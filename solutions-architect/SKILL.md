@@ -1,3 +1,8 @@
+---
+name: solutions-architect
+description: Use this skill when designing a new feature, flow, or system that spans multiple services.
+---
+
 # Skill: Solutions Architect
 
 Use this skill when designing a new feature, flow, or system that spans multiple services. The output is an architectural design: communication decisions, service responsibilities, diagrams, and an ADR. No code is generated here — that belongs to the bootstrap and hexagonal skills.

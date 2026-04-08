@@ -1,28 +1,30 @@
 #!/bin/bash
 # brian-skills — install script
-# Creates a symlink from ~/.claude/skills/brian-skills to this repo
-# Run once per machine: bash install.sh
+# Copies each skill directory into ~/.claude/skills/
+# Re-run after any skill update to sync changes.
+# Run with: bash install.sh
 
-set -e
-
-SKILLS_DIR="$HOME/.claude/skills"
-TARGET="$SKILLS_DIR/brian-skills"
-SOURCE="$(cd "$(dirname "$0")" && pwd)"
+SKILLS_DIR="${HOME}/.claude/skills"
+REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 mkdir -p "$SKILLS_DIR"
 
-if [ -L "$TARGET" ]; then
-  echo "⚠️  Symlink already exists at $TARGET — removing and recreating"
-  rm "$TARGET"
-fi
-
-if [ -d "$TARGET" ]; then
-  echo "❌ $TARGET exists as a real directory. Remove it manually first."
-  exit 1
-fi
-
-ln -s "$SOURCE" "$TARGET"
-echo "✅ Installed: $TARGET → $SOURCE"
+echo "Installing brian-skills into $SKILLS_DIR"
 echo ""
-echo "Claude Code will now detect all skills under:"
-find "$SOURCE" -name "SKILL.md" | sed "s|$SOURCE|  brian-skills|" | sort
+
+installed=0
+
+for skill_dir in "$REPO_ROOT"/*/; do
+  [ -f "$skill_dir/SKILL.md" ] || continue
+
+  skill_name="$(basename "$skill_dir")"
+  target="$SKILLS_DIR/$skill_name"
+
+  rm -rf "$target"
+  cp -r "$skill_dir" "$target"
+  echo "  COPIED: $skill_name"
+  ((installed++)) || true
+done
+
+echo ""
+echo "Done: $installed skills installed"

@@ -1,3 +1,8 @@
+---
+name: claude-code
+description: Use this to understand how Brian works, what he expects, and how to behave in any session
+---
+
 # Skill: Claude Code — Operating Conventions
 
 This skill has two audiences:

@@ -1,3 +1,8 @@
+---
+name: node-service
+description: Use this skill when creating a new Node.js microservice from scratch. Generates full project structure with Express, TypeScript, Winston, Morgan, Zod, Prisma or Mongoose, Dockerfile, and Clean Architecture.
+---
+
 # Skill: Node.js Service — Express + TypeScript
 
 Use this skill when creating a new Node.js microservice from scratch. Generates the full project structure following Clean Architecture (see @brian-skills/architecture/hexagonal), with Express, TypeScript, Winston + Morgan logging, and optionally Prisma (PostgreSQL) or Mongoose (MongoDB).
@@ -16,7 +21,7 @@ Use this skill when creating a new Node.js microservice from scratch. Generates 
 | Log transport  | Console (default) or Loki (optional) |
 | PostgreSQL ORM | Prisma                               |
 | MongoDB ODM    | Mongoose                             |
-| Testing        | Vitest                               |
+| Testing        | Jest                                 |
 | Linting        | ESLint + Prettier                    |
 
 ---
@@ -89,9 +94,9 @@ Use this skill when creating a new Node.js microservice from scratch. Generates 
     "dev": "tsx watch src/framework/app.ts",
     "build": "tsc --project tsconfig.json",
     "start": "node dist/framework/app.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "lint": "eslint src --ext .ts",
     "format": "prettier --write src"
   },
@@ -110,8 +115,10 @@ Use this skill when creating a new Node.js microservice from scratch. Generates 
     "@types/uuid": "^10.0.0",
     "tsx": "^4.15.0",
     "typescript": "^5.5.0",
-    "vitest": "^2.0.0",
-    "@vitest/coverage-v8": "^2.0.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+
     "eslint": "^9.0.0",
     "prettier": "^3.3.0"
   }
